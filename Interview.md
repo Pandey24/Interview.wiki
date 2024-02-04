@@ -1,0 +1,9 @@
+
+### [OOPs-Interview-Questions](https://github.com/Pandey24/Opps/wiki/OOPs-Interview-Questions)
+### [C# interview Questions](https://github.com/Pandey24/C-sharp/wiki/c%23-advanced-interview-questions-and-answers)
+### [Generic](https://github.com/Pandey24/C-sharp/wiki/Interview-question)
+### [sql-interview-question](https://github.com/Pandey24/sql/wiki/sql-interview-question)
+### [SOLID-Principle](https://github.com/Pandey24/DesignPattern/wiki/SOLID-Principle)
+### [.Net Core](https://github.com/Pandey24/.NET/wiki/Interview-Questions)
+### [Cloud](https://github.com/Pandey24/Cloud/wiki/Interview-Questions)
+### [Managirial Round](https://github.com/Pandey24/Interview/wiki/Managirial-round-interview)
