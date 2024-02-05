@@ -20,22 +20,22 @@ Generic vs non generics
 struct vs class
 property vs variable
 == vs equal
-**throw vs throw ex**
-**Filter vs middileware**
-**Encapsulation vs Abstaction**
-**var vs dynamic**
-**overloading vs overriding**
-**Abstract vs interface**
-**ref vs out**
-**readonly vs constrant**
-**boxing vs unboxing**
-**IEnumerable vs IQueryable**
-**Delegate vs Event**
+* **throw vs throw ex**
+* **Filter vs middileware**
+* **Encapsulation vs Abstaction**
+* **var vs dynamic**
+* **overloading vs overriding**
+* **Abstract vs interface**
+* **ref vs out**
+* **readonly vs constrant**
+* **boxing vs unboxing**
+* **IEnumerable vs IQueryable**
+* **Delegate vs Event**
 ### SQL
-**sp vs Fun**
-**primary key vs unique key**
-**clustered vs not clustered**
-**delete vs truncate**
-**union vs union all**
-**Temp table vs CTE**
+* **sp vs Fun**
+* **primary key vs unique key**
+* **clustered vs not clustered**
+* **delete vs truncate**
+* **union vs union all**
+* **Temp table vs CTE**
 
