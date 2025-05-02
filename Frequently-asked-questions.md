@@ -20,8 +20,9 @@
 * boxing vs unboxing
 * IEnumerable vs IQueryable
 * Delegate vs Event
-###SQL
-sp vs Fun
+
+### SQL
+* sp vs Fun
 * primary key vs unique key
 * clustered vs not clustered
 * delete vs truncate
