@@ -29,6 +29,8 @@ A. A class is a blueprint or logical structure that defines a type of object. An
 - **Multiple Inheritance:** A derived class inherits from multiple base classes.  
 - **Hierarchical Inheritance:** One base class has multiple derived classes.
 
+ ![image](https://github.com/user-attachments/assets/d18b191f-2c5c-4da0-98bd-c824fb9e5562)
+
 **Q. What is the difference between encapsulation and abstraction?**  
 A. Abstraction occurs during the design phase, focusing on showing only what is necessary to the outside world, while encapsulation takes place at the execution level. We use encapsulation (through private, public, and protected access modifiers) to implement abstraction. 
 
@@ -41,23 +43,38 @@ Types of polymorphism include:
 1. **Static/Compile-time Polymorphism:** Resolved at compile time, typically implemented using method overloading.  
 2. **Dynamic/Run-time Polymorphism:** Resolved at runtime, typically implemented using method overriding.  
 
-This should give you a clearer understanding of Object-Oriented Programming and its key concepts.
-Overriding and Hiding
- ![image](https://github.com/user-attachments/assets/d18b191f-2c5c-4da0-98bd-c824fb9e5562)
+### Difference between
 
+Difference between Encapsulation and Abstraction
 
+Aspect | Encapsulation | Abstraction
+-- | -- | --
+Purpose | To hide internal state and protect data | To hide complexity and show only relevant details
+Focus | How the object does something | What the object does
+Access | Achieved using access modifiers (private, public, protected) | Achieved using abstract classes, interfaces, or methods
+Example | Keeping variables private, exposing them via get/set | Hiding implementation details and exposing behavior via interface or abstract class
 
+Similarity
+Both are about hiding things:
 
+Encapsulation hides data/internal implementation.
 
+Abstraction hides complexity/logic.
 
-Abstract and interface are different 
- 
+Both contribute to loose coupling, maintainability, and security in code.
 
+Overloading and  Overriding
 
 ![image](https://github.com/user-attachments/assets/2c93a02e-6bec-4c99-bd9a-9569db4c7cff)
 
+Overriding and Hiding
+
+![image](https://github.com/user-attachments/assets/faa330c5-0454-4e45-9ce9-785895970052)
 
 
+Abstract and interface are different 
+
+![image](https://github.com/user-attachments/assets/4001373f-db56-4157-8212-de2d8b86e1db)
 
 
 
