@@ -9,6 +9,6 @@
 * ### [Cloud](https://github.com/Pandey24/Cloud/wiki/Interview-Questions)
 * ### [Managirial Round](https://github.com/Pandey24/Interview/wiki/Managirial-round-interview)
 * ### [Frequently-asked-questions](https://github.com/Pandey24/Interview/wiki/Frequently-asked-questions)
-### Frequently asked questions.
+
 
 
