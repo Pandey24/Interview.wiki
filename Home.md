@@ -1,5 +1,5 @@
 * ### [Opps-Basic](https://github.com/Pandey24/Interview/wiki/Opps-Basic)
-* ### [OOPs-Interview-Questions](https://github.com/Pandey24/Opps/wiki/OOPs-Interview-Questions)
+* ### [Basic-of-programming](https://github.com/Pandey24/Opps/wiki/Basic-of-programming)
 * ### [C# interview Questions](https://github.com/Pandey24/C-sharp/wiki/c%23-advanced-interview-questions-and-answers)
 * ### [Generic](https://github.com/Pandey24/C-sharp/wiki/Interview-question)
 * ### [Auth](https://github.com/Pandey24/Authentication/wiki/JWT-Token)
