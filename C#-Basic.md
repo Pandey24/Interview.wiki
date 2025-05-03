@@ -1,3 +1,4 @@
+
 ### Difference between
 * Var and Dynamic
 ![image](https://github.com/user-attachments/assets/6b4c2f48-1861-466e-bf05-5a70510aa126)
@@ -42,3 +43,9 @@
 
 ![image](https://github.com/user-attachments/assets/f8e98e47-1dae-45e1-990c-204e379f7a8a)
 
+* Static class
+
+![image](https://github.com/user-attachments/assets/ce37ec0f-6edc-413e-9e3e-8728737e5e3b)
+
+
+[Reference ](https://www.youtube.com/watch?v=OFuPd8YiiFQ&list=PLlqA5ksl2gDoGuBqDPD7Q78JnxcfYRaQ1)
