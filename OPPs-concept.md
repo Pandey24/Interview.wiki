@@ -76,6 +76,61 @@ Abstract and interface are different
 
 ![image](https://github.com/user-attachments/assets/4001373f-db56-4157-8212-de2d8b86e1db)
 
+### difference between Interface & abstract class
+reference [abstraction](https://www.tutorialsteacher.com/csharp/abstraction)
+[difference-between-abstract-class-and-interface](https://www.geeksforgeeks.org/difference-between-abstract-class-and-interface-in-c-sharp/)
+
+The dictionary meaning of abstraction is "existing as an idea, feeling, or quality, not as a material object.
+### Abstract class
+An abstract class is a class that cannot be instantiated on its own.
+It may contain abstract methods (methods without a body) that must be implemented by derived classes.
+It can also have concrete methods with a defined implementation.
+Abstract classes can have fields (variables) that store data.
+They may also have constructors, properties, and methods with or without implementation.
+Abstract classes support both abstraction and encapsulation.
+They provide a way to define a common base class for related classes.
+
+**Use Cases:**
+When you want to provide a common base class with some default functionality.**
+When you want to use fields in your base class.
+When there is a "is-a" relationship between the base class and its derived classes.
+### Interface:
+An interface is a contract that defines a set of methods and properties that a class must implement.
+Interfaces cannot have fields, constructors, or any implementation details.
+Interfaces do not store any data. They only define the structure that implementing classes must follow.
+Interfaces support multiple inheritances. A class can implement multiple interfaces.
+They enforce a clear separation of concerns, as they only declare method signatures without providing any implementation.
+
+**Use Cases:**
+When you want to define a contract that multiple unrelated classes can implement.
+When you want to achieve a higher level of abstraction.
+When there is a "can-do" relationship, indicating what a class can do rather than what it is.
+When to Use Each:
+Use an abstract class when you have a common base class with shared functionality and when there is an "is-a" relationship.
+Use an interface when you want to enforce a contract without providing any implementation details and when there is a "can-do" relationship.
+**Key Differences:**
+
+"Is-a" Relationship:
+Represents an inheritance hierarchy.
+Implies a more general to specific relationship (e.g., Animal -> Mammal -> Dog).
+Typically achieved through class inheritance.
+
+"Can-do" Relationship:
+Represents a set of capabilities or behaviors.
+Focuses on what an object can do rather than what it is.
+Achieved through interfaces, allowing unrelated classes to share common functionality.
+```c#
+//Example of Is a relation
+class Car { /*...*/ }
+class SportsCar : Car { /*...*/ }
+
+//Example of Can do relation
+interface IFlyable { void Fly(); }
+
+class Bird : IFlyable { public void Fly() { /*...*/ } }
+class Airplane : IFlyable { public void Fly() { /*...*/ } }
+
+```
 
 
 
