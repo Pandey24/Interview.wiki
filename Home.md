@@ -1,4 +1,4 @@
-* ### [Opps-Basic](https://github.com/Pandey24/Interview/wiki/Opps-Basic)
+* ### [Opps-Basic](https://github.com/Pandey24/Interview/wiki/OPPs-concept)
 * ### [Basic-of-programming](https://github.com/Pandey24/Opps/wiki/Basic-of-programming)
 ***
 * ### [C# Basic](https://github.com/Pandey24/Interview/wiki/C%23-Basic)
