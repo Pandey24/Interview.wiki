@@ -71,10 +71,19 @@ Overriding and Hiding
 
 ![image](https://github.com/user-attachments/assets/faa330c5-0454-4e45-9ce9-785895970052)
 
+ New, Override and virtual keyword
+![image](https://github.com/user-attachments/assets/d858cf6f-2722-4391-a422-f3b158e63f58)
+
+
+Virtual, Abstract and override method
+
+![image](https://github.com/user-attachments/assets/fa373ed2-291e-4169-b7c1-e0c03bada39a)
 
 Abstract and interface are different 
 
 ![image](https://github.com/user-attachments/assets/4001373f-db56-4157-8212-de2d8b86e1db)
+
+***
 
 ### difference between Interface & abstract class
 reference [abstraction](https://www.tutorialsteacher.com/csharp/abstraction)
