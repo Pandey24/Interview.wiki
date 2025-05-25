@@ -8,7 +8,7 @@
 
 ***
 
-* ### [.Net Core](https://github.com/Pandey24/.NET/wiki/Interview-Questions)
+* ### [.Net Core](https://github.com/Pandey24/Interview/wiki/.Net-Core)
 * * ### [Auth](https://github.com/Pandey24/Authentication/wiki/JWT-Token)
 ***
 * ### [SOLID-Principle](https://github.com/Pandey24/DesignPattern/wiki/SOLID-Principle)
