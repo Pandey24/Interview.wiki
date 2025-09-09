@@ -82,7 +82,35 @@ public class MyExceptionFilter : IExceptionFilter
     }
 }
 
-// register 
-builder.Services.AddScoped<ExecutionTimeFilter>();
+
+```
+Registering a Custom Exception Filter Globally
+```
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<CustomExceptionFilter>();
+});
+```
+Using Exception Filter at Controller or Action Level
+
+```
+[TypeFilter(typeof(CustomExceptionFilter))]
+[ApiController]
+[Route("api/[controller]")]
+public class TestController : ControllerBase
+{
+    [HttpGet("error")]
+    public IActionResult GetError()
+    {
+        throw new Exception("Controller-level exception");
+    }
+
+    [HttpGet("action-error")]
+    [TypeFilter(typeof(CustomExceptionFilter))]
+    public IActionResult GetActionError()
+    {
+        throw new Exception("Action-level exception");
+    }
+}
 
 ```
