@@ -114,3 +114,36 @@ public class TestController : ControllerBase
 }
 
 ```
+Registering a Custom Exception Filter Globally
+```
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<CustomExceptionFilter>();
+});
+```
+Using Exception Filter at Controller or Action Level
+```
+[TypeFilter(typeof(CustomExceptionFilter))]
+[ApiController]
+[Route("api/[controller]")]
+public class TestController : ControllerBase
+{
+    [HttpGet("error")]
+    public IActionResult GetError()
+    {
+        throw new Exception("Controller-level exception");
+    }
+
+    [HttpGet("action-error")]
+    [TypeFilter(typeof(CustomExceptionFilter))]
+    public IActionResult GetActionError()
+    {
+        throw new Exception("Action-level exception");
+    }
+}
+```
+Final Answer (Interview Style)
+
+If a filter is registered globally → no need to decorate controllers/actions with it.
+If you only want it for specific controller or action → decorate with [TypeFilter] / [ServiceFilter], no need to add globally in Program.cs.
+Global is for consistency, local is for specific customization.
