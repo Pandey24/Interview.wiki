@@ -32,7 +32,7 @@ public class CustomLoggingMiddleware
     }
 }
 
-### dd
+// Create Extensions method (optional)
 public static class CustomLoggingMiddlewareExtensions
 {
     public static IApplicationBuilder UseCustomLogging(this IApplicationBuilder builder)
@@ -41,5 +41,48 @@ public static class CustomLoggingMiddlewareExtensions
     }
 }
 
+// Register our custom middleware
+app.UseCustomLogging();
+
+```
+
+Filters
+
+"Filters in ASP.NET Core provide a way to run code before or after key request pipeline stages. They come in five types — Authorization, Resource, Action, Exception, and Result filters.
+Custom filters implement interfaces like IAuthorizationFilter, IActionFilter, IExceptionFilter, IResultFilter.
+
+<!--StartFragment--><h1 data-start="444" data-end="480">Types of Filters in ASP.NET Core</h1>
+
+
+<html>
+<body>
+
+Filter Type | Runs When | Example Use
+-- | -- | --
+Authorization Filters | First, before anything else | Check authentication/roles
+Resource Filters | Before model binding & after action execution | Caching, resource initialization
+Action Filters | Before & after action method execution | Input validation, logging
+Exception Filters | When an unhandled exception occurs | Global error handling, logging
+Result Filters | Before & after action result execution | Modify response (e.g., add headers)
+
+
+</body>
+</html>
+
+```
+public class MyExceptionFilter : IExceptionFilter
+{
+    public void OnException(ExceptionContext context)
+    {
+        context.Result = new ContentResult
+        {
+            Content = $"Exception Caught: {context.Exception.Message}"
+        };
+        context.ExceptionHandled = true;
+    }
+}
+
+// register 
+builder.Services.AddScoped<ExecutionTimeFilter>();
 
 ```
