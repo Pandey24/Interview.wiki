@@ -1,4 +1,4 @@
-###Azure Functions scale
+### Azure Functions scale
 
 “Azure Functions scale differently depending on the hosting plan. In the Consumption plan, scaling is automatic and event-driven — instances are added or removed based on demand, and scale to zero when idle. In the Premium plan, you get auto-scaling with pre-warmed instances for better performance and VNet support. In the Dedicated plan, scaling works like App Service scaling, where you configure scaling rules or scale manually.”
 
@@ -17,7 +17,7 @@ Use Case | Large distributed apps, web APIs, microservices | Monolithic apps, le
 </body>
 </html>
 
-###Azure Service Bus Communication Models
+### Azure Service Bus Communication Models
 Azure Service Bus supports two main messaging models:
 
 **Queue (Point-to-Point)**
@@ -85,3 +85,42 @@ Addressing | Has an overall IP address space (CIDR, e.g., 10.0.0.0/16) | Gets a 
 
 </body>
 </html>
+
+### What’s the difference between IaaS, PaaS, and SaaS?
+<html>
+<body>
+
+Feature | IaaS | PaaS | SaaS
+-- | -- | -- | --
+What you manage | OS, middleware, runtime, app | Only app & data | Nothing (just use the app)
+Provider manages | Hardware, networking | Hardware, OS, runtime | Everything
+Flexibility | High (full control) | Medium (focus on code) | Low (just use service)
+Example (Azure) | VM, VNet, Storage | App Service, Azure SQL, Functions | Office 365, Teams, DevOps
+Best for | Migration, custom apps | Developers building apps quickly | End users, business solutions
+
+
+</body>
+</html>
+## How does Azure pricing/subscription model work for different services?
+<html>
+<body>
+
+Service | Pricing Basis
+-- | --
+VMs | vCPU + RAM + Storage + Network (pay per sec)
+App Service | App Service Plan (CPU/RAM/Instances)
+Functions | Per execution + execution time (Consumption) / Fixed plan (Premium/Dedicated)
+Key Vault | Per operation (key/secret fetch)
+Service Bus | Per message operation + tier (Basic/Standard/Premium)
+API Gateway | API calls/month + tier + capacity units
+SQL DB | DTUs or vCores + storage + backup + replication
+Azure AD | Per user/month (Free, P1, P2)
+
+
+</body>
+</html>
+
+### Resource, Resource Groups
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a082250c-0a37-485b-930d-eac55937dc8e" />
+
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/39fa0881-cf42-4716-8dd9-c02d0769a78c" />
