@@ -142,8 +142,25 @@ public class TestController : ControllerBase
     }
 }
 ```
-Final Answer (Interview Style)
+**Final Answer (Interview Style)**
 
 If a filter is registered globally → no need to decorate controllers/actions with it.
 If you only want it for specific controller or action → decorate with [TypeFilter] / [ServiceFilter], no need to add globally in Program.cs.
 Global is for consistency, local is for specific customization.
+
+** REST (Representational State Transfer)**
+
+It’s an architectural style for designing distributed systems (like web APIs).
+
+REST defines principles/constraints:
+
+Client-Server
+
+Stateless
+
+Cacheable
+
+Layered System
+
+Uniform Interface (resources via URI, HTTP verbs: GET, POST, PUT, DELETE)
+
