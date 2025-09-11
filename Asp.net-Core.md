@@ -1,9 +1,91 @@
 ## ASP.NET Core 
 
-**Execution Flow Summary**
-Program.cs → appsettings.json → Configure Services → Configure Middleware → launchSettings.json (only dev)
+### ASP.NET Core request life cycle in summary (when a request is made)
 
-**What is Middleware?**
+Request received → Client request reaches Kestrel web server (or IIS as a reverse proxy).
+
+Middleware pipeline → Request passes through the configured middleware in order (UseRouting, UseAuthentication, UseAuthorization, etc.).
+
+Routing → UseRouting matches the request to the appropriate endpoint (controller, Razor page, API, etc.).
+
+Endpoint execution → Controller action / Razor page is invoked → model binding, validation, and filters run.
+
+Business logic & response generation → Action executes and returns a result (HTML, JSON, etc.).
+
+Response pipeline → Response flows back through middleware (logging, exception handling, response compression, etc.).
+
+Kestrel sends response → Back to the client.
+
+👉 In one line:
+Request → Kestrel → Middleware pipeline → Routing → Endpoint (Controller/Action) → Response pipeline → Kestrel → Client
+
+ #### Execution Flow details
+-------------------------Flow in details-------------------------
+Application Start (Program.cs / Main method):
+
+The entry point is the Main method.
+
+Here, the CreateHostBuilder or WebApplication.CreateBuilder is called, which sets up the Host.
+
+The Host manages the application’s lifetime, dependency injection, logging, and configuration.
+
+Host Building:
+
+The host is built in two main types: Generic Host (for all .NET Core apps) or Web Host (specific to web apps).
+
+It loads configurations from appsettings.json, environment variables, command-line arguments, etc.
+
+It also sets up the Dependency Injection (DI) container and Logging providers.
+
+Middleware Pipeline Configuration (Startup.cs / Program.cs):
+
+Once the host is ready, the request pipeline is configured.
+
+In older versions, this was done inside Startup.cs (ConfigureServices and Configure).
+
+In .NET 6+, we use the minimal hosting model where services and middleware are added directly in Program.cs.
+
+ConfigureServices registers services (like DbContext, Identity, custom services) into DI.
+
+Configure (or app.UseXYZ) defines the middleware pipeline. Middleware components handle requests in sequence.
+
+Application Request Handling:
+
+When a request comes in, the server (Kestrel or IIS in reverse proxy mode) passes it to the pipeline.
+
+Each middleware can either handle the request or pass it to the next. Examples:
+
+UseRouting → matches the request with endpoints.
+
+UseAuthentication & UseAuthorization → enforce security.
+
+UseEndpoints → executes the matched controller/action or Razor page.
+
+Endpoint Execution (MVC / Razor / API):
+
+If the request matches a route, the appropriate controller action or endpoint is invoked.
+
+Model binding, validation, and filters (like Authorization or Exception filters) come into play here.
+
+The action executes business logic and returns a response (JSON, HTML, etc.).
+
+Response Pipeline:
+
+The response is passed back through the middleware pipeline.
+
+Middleware like Exception Handling, CORS, or Response Compression can modify the response before it goes back to the client.
+
+Application Shutdown:
+
+When the application is stopped (manually or due to a crash/restart), the host triggers a graceful shutdown.
+
+It disposes services, closes connections, and cleans up resources.
+
+So, in short: Host creation → Configure services → Configure middleware pipeline → Handle request via routing and endpoints → Return response → Application shutdown.
+
+order of asp.net core files excution 👍  Program.cs → appsettings.json → Configure Services → Configure Middleware → launchSettings.json (only dev)
+---------------------------
+### What is Middleware? 
 
 Middleware is software that sits in the request pipeline and handles HTTP requests/responses.
 
@@ -45,8 +127,14 @@ public static class CustomLoggingMiddlewareExtensions
 app.UseCustomLogging();
 
 ```
+### middleware methods
 
-Filters
+app.Use() → Adds middleware to the pipeline. It can process the request and pass it to the next middleware using next().
+
+app.Run() → Adds a terminal middleware. It does not call the next middleware, so it ends the pipeline.
+
+app.Map() → Used for branching the pipeline based on the request path (e.g., /api, /admin). Each branch can have its own middleware.
+### Filters
 
 "Filters in ASP.NET Core provide a way to run code before or after key request pipeline stages. They come in five types — Authorization, Resource, Action, Exception, and Result filters.
 Custom filters implement interfaces like IAuthorizationFilter, IActionFilter, IExceptionFilter, IResultFilter.
@@ -147,6 +235,40 @@ public class TestController : ControllerBase
 If a filter is registered globally → no need to decorate controllers/actions with it.
 If you only want it for specific controller or action → decorate with [TypeFilter] / [ServiceFilter], no need to add globally in Program.cs.
 Global is for consistency, local is for specific customization.
+
+### session management in asp.net core
+
+```
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services
+builder.Services.AddDistributedMemoryCache();  
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(20); // session timeout
+    options.Cookie.HttpOnly = true;                 // security
+    options.Cookie.IsEssential = true;              // required for GDPR
+});
+
+var app = builder.Build();
+
+// Enable session before routing
+app.UseSession();
+
+//---------------User in controller--------------------
+
+// Store value in session
+HttpContext.Session.SetString("UserName", "Suraj");
+
+// Retrieve value
+var user = HttpContext.Session.GetString("UserName");
+
+// Store complex data (by serializing to JSON)
+HttpContext.Session.SetInt32("UserId", 101);
+var id = HttpContext.Session.GetInt32("UserId");
+
+
+```
 
 ** REST (Representational State Transfer)**
 
