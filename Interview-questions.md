@@ -25,6 +25,17 @@
         }
         }
 ```
+### LTI Mindtree L2 - 12-09-2025
+write a suedo code for 
+
+send message to service bus
+what is container in azure
+write code for get key from key voult
+what is durable function
+what is configration file? write code for get connection string 
+write CI/CD pipeline
+what is code coverage
+how we generate JWD token
 
 ### Tech Mahindra
 what is yield key word
@@ -117,4 +128,30 @@ which design pattern you have used in micro services.
 what is SAGA design pattern
 difference in #temp vas ##temp
 
+### Hexaware L2  - 12-09-2025
+
+how to maintain transaction in microservice means when one microservice (order) send message  successfully, another (paymenet) received but some failer so how to maintain this transaction .
+
+which desing patter you used in your project
+
+abustract design pattern example
+
+CQRS pattern
+
+azure service bus fault tolerance
+error to sending a message to service bus 
+what if some mismatch in data
+
+in C#
+write a generic method
+to add,get,delete employee
+
+what is Paraller for each and async and await
+
+what is channel in C#
+how to handle resilience in api
+authentication in api
+ in jwt token if i copy token is it work or not, if yes how to restric this
+
+create a simple queue when we add data it process the data(while adding it processed)
 
