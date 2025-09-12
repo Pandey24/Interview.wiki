@@ -155,3 +155,36 @@ here i have to use productCar , how we will achive
 
 create a simple queue when we add data it process the data(while adding it processed)
 
+```c#
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    // Queue to hold data
+    static Queue<string> myQueue = new Queue<string>();
+
+    static void Main()
+    {
+        // Add items (each will be processed immediately)
+        AddAndProcess("Task 1");
+        AddAndProcess("Task 2");
+        AddAndProcess("Task 3");
+    }
+
+    // Function to add item and process it
+    static void AddAndProcess(string item)
+    {
+        myQueue.Enqueue(item);
+        Console.WriteLine($"Added: {item}");
+
+        // Process immediately
+        ProcessItem(myQueue.Dequeue());
+    }
+
+    static void ProcessItem(string item)
+    {
+        Console.WriteLine($"Processing: {item}");
+    }
+}
+```
