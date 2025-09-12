@@ -26,23 +26,23 @@
         }
 ```
 ### LTI Mindtree L2 - 12-09-2025
-write a suedo code for 
+* write a suedo code for 
 
-send message to service bus
-what is container in azure
-write code for get key from key voult
-what is durable function
-what is configration file? write code for get connection string 
-write CI/CD pipeline
-what is code coverage
-how we generate JWD token
+* send message to service bus
+* what is container in azure
+* write code for get key from key voult
+* what is durable function
+* what is configration file? write code for get connection string 
+* write CI/CD pipeline
+* what is code coverage
+* how we generate JWD token
 
 ### Tech Mahindra
-what is yield key word
-why we use IDisposed
-which design pattern you used in your project
-CQRS
-give output 
+* what is yield key word
+* why we use IDisposed
+* which design pattern you used in your project
+* CQRS
+* give output 
 ```
 class baseclass
 {
@@ -70,13 +70,13 @@ class Program
 }
 ```
 
-Ibuilder and Ihost in .net core
-which logging method you used? have you used seri log menthod
-Api versioning. which package we use for versioning
-Authentication in api,in jwt how manage role
+* Ibuilder and Ihost in .net core
+* which logging method you used? have you used seri log menthod
+* Api versioning. which package we use for versioning
+* Authentication in api,in jwt how manage role
 
-there is product and it have thousand request how to manage load in db side
-what the use of Task.When all and Pareller.run difference on both 
+* there is product and it have thousand request how to manage load in db side
+* what the use of Task.When all and Pareller.run difference on both 
 --JS
 Primitive vs Non-Primitive Data data type
 let x = 10;
@@ -92,24 +92,24 @@ function vs store procedure
 temp vs table variable
 
 --azure
-can we send empty method to bus
-when we use azue storage quequ and service bus
-how to declear azure function, have you implemented trigger, what are authentication level
+* can we send empty method to bus
+* when we use azue storage quequ and service bus
+* how to declear azure function, have you implemented trigger, what are authentication level
 
 ### interview Persistent
-what is virtual dom,how it work
-life time react
-what is ES6
-what is  arrow fun, the difference between function and arrow fun, why we used.
-latest version of react, which java
-what is reduc
+* what is virtual dom,how it work
+* life time react
+* what is ES6
+* what is  arrow fun, the difference between function and arrow fun, why we used.
+* latest version of react, which java
+* what is reduc
 
 ------
 Solid=> DIP
- how to resolve dependency of below senario
-interface Iproduct {}
-controller productApi : Iproduct 
-it is called by other client api, how resolved Iproduct dependancy
+* how to resolve dependency of below senario
+* interface Iproduct {}
+* controller productApi : Iproduct 
+* it is called by other client api, how resolved Iproduct dependancy
 
 
 interface Iproduct {}
@@ -119,39 +119,39 @@ class productBike : Iproduct
 controller productApi : Iproduct 
 here i have to use productCar , how we will achive
 
-IOC container
+* IOC container
 
-how to implement jwt token with refress token.
+* how to implement jwt token with refress token.
 
 
-which design pattern you have used in micro services.
-what is SAGA design pattern
-difference in #temp vas ##temp
+* which design pattern you have used in micro services.
+* what is SAGA design pattern
+* difference in #temp vas ##temp
 
 ### Hexaware L2  - 12-09-2025
 
-how to maintain transaction in microservice means when one microservice (order) send message  successfully, another (paymenet) received but some failer so how to maintain this transaction .
+* how to maintain transaction in microservice means when one microservice (order) send message  successfully, another (paymenet) received but some failer so how to maintain this transaction .
 
-which desing patter you used in your project
+* which desing patter you used in your project
 
-abustract design pattern example
+* abustract design pattern example
 
-CQRS pattern
+* CQRS pattern
 
-azure service bus fault tolerance
-error to sending a message to service bus 
-what if some mismatch in data
+* azure service bus fault tolerance
+* error to sending a message to service bus 
+* what if some mismatch in data
 
-in C#
-write a generic method
-to add,get,delete employee
+* in C#
+* write a generic method
+* to add,get,delete employee
 
-what is Paraller for each and async and await
+* what is Paraller for each and async and await
 
-what is channel in C#
-how to handle resilience in api
-authentication in api
- in jwt token if i copy token is it work or not, if yes how to restric this
+* what is channel in C#
+* how to handle resilience in api
+* authentication in api
+*  in jwt token if i copy token is it work or not, if yes how to restric this
 
 create a simple queue when we add data it process the data(while adding it processed)
 
