@@ -19,33 +19,7 @@ https://github.com/Pandey24/Interview/wiki/C%23-programming#c-programming-interv
 * why we use IDisposed
 * which design pattern you used in your project
 * CQRS
-* give output 
-```
-class baseclass
-{
-    public void func1() {}             // normal method
-    public virtual void func2() {}     // virtual (can override)
-    public virtual void func3() {}     // virtual (can override)
-}
-
-class derivedclass : baseclass
-{
-    new public void func1() {}         // hides base func1
-    public override void func2() {}    // overrides base func2
-    public new void func3() {}         // hides base func3 (NOT override!)
-}
-
-class Program
-{
-    static void Main(string[] args)
-    {
-        baseclass b = new derivedclass();
-        b.func1();   // ?
-        b.func2();   // ?
-        b.func3();   // ?
-    }
-}
-```
+*  [ give output below program ](https://github.com/Pandey24/Interview/wiki/C%23-programming#output-of-below-program-method-hiding----tech-mahindra-2025)
 
 * Ibuilder and Ihost in .net core
 * which logging method you used? have you used seri log menthod
