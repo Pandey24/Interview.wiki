@@ -1,30 +1,7 @@
 ### LTI mintree
-```
- public static void Main(string[] args)
-    {
-        int[] array={1,0,1,0,0,1};
-        int right=array.Length-1;
-        int left=0;
-        while (right > left)
-        {
-           if(array[left]==1 && array[right]==0)
-           {
-               int temp=array[left];
-               array[right]=array[left];
-               array[right]=temp;
-               left++;
-               right--;
-               
-           }
-           else if(array[left]==0) left++;
-            else if(array[right]==0) right--;
-        }
-        foreach(int i in array)
-        {
-            Console.WriteLine (i);
-        }
-        }
-```
+* Set order of { 1, 0, 1, 0, 0, 1 } without using pre-built function, using a while loop
+https://github.com/Pandey24/Interview/wiki/C%23-programming#c-programming-interview-questions
+
 ### LTI Mindtree L2 - 12-09-2025
 * write a suedo code for 
 
@@ -155,36 +132,4 @@ here i have to use productCar , how we will achive
 
 create a simple queue when we add data it process the data(while adding it processed)
 
-```c#
-using System;
-using System.Collections.Generic;
-
-class Program
-{
-    // Queue to hold data
-    static Queue<string> myQueue = new Queue<string>();
-
-    static void Main()
-    {
-        // Add items (each will be processed immediately)
-        AddAndProcess("Task 1");
-        AddAndProcess("Task 2");
-        AddAndProcess("Task 3");
-    }
-
-    // Function to add item and process it
-    static void AddAndProcess(string item)
-    {
-        myQueue.Enqueue(item);
-        Console.WriteLine($"Added: {item}");
-
-        // Process immediately
-        ProcessItem(myQueue.Dequeue());
-    }
-
-    static void ProcessItem(string item)
-    {
-        Console.WriteLine($"Processing: {item}");
-    }
-}
-```
+https://github.com/Pandey24/Interview/wiki/C%23-programming
