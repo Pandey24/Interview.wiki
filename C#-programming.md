@@ -61,8 +61,9 @@ public class Program
         Console.WriteLine(reversed);  // Output: "olleH"
     }
 }
-
+```
 * Extension Method Example
+
 ```
 // Step 1: Create a static class
 public static class StringExtensions
@@ -75,6 +76,7 @@ public static class StringExtensions
     }
 }
 
+```
 * Create a generic class for crud
 ```c#
 // Domain classes
@@ -212,7 +214,8 @@ class Program
 ```
 ![image](https://github.com/user-attachments/assets/8d68fffd-444a-41e8-b5d9-88a29c291c30)
 
-* Output of below program (method hiding) 
+#### Output of below program (method hiding)  - Tech mahindra 2025
+ 
 ```c#
 class baseclass
 {
