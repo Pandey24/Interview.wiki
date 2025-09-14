@@ -211,3 +211,31 @@ class Program
 
 ```
 ![image](https://github.com/user-attachments/assets/8d68fffd-444a-41e8-b5d9-88a29c291c30)
+
+* Output of below program (method hiding) 
+```c#
+class baseclass
+{
+    public void func1() {}             // normal method
+    public virtual void func2() {}     // virtual (can override)
+    public virtual void func3() {}     // virtual (can override)
+}
+
+class derivedclass : baseclass
+{
+    new public void func1() {}         // hides base func1
+    public override void func2() {}    // overrides base func2
+    public new void func3() {}         // hides base func3 (NOT override!)
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        baseclass b = new derivedclass();
+        b.func1();   // ?
+        b.func2();   // ?
+        b.func3();   // ?
+    }
+}
+```
