@@ -1,4 +1,56 @@
-🔹 What are React Hooks?
+## What is React?
+React is a front-end JavaScript library.
+
+**React was developed by the Facebook Software Engineer Jordan Walke.**
+
+**React is also known as React.js or ReactJS.**
+
+**React is a tool for building UI components.**
+
+### How does React Work?
+React creates a VIRTUAL DOM in memory.
+
+**Instead of manipulating the browser's DOM directly, React creates a virtual DOM in memory, where it does all the necessary manipulating, before making the changes in the browser DOM.**
+
+**React only changes what needs to be changed!**
+
+React finds out what changes have been made, and changes only what needs to be changed.
+
+[react_intro](https://www.w3schools.com/react/react_intro.asp)
+
+#### React Short 
+If you install ES7+ React/Redux/React-Native snippets in VS Code, just type:
+
+**rafce **→ creates an arrow function component with export
+=> r: react a: arrow f: function c: component  e : export
+Other Useful Snippets
+
+**rafc → React Arrow Function Component (no export default)**
+
+**rfc → React Functional Component**
+
+**rcc → React Class Component**
+
+**rce → React Class Export Component**
+
+### React Life cycle
+React Component Life Cycle Phases
+
+A React component mainly goes through three phases:
+
+* **Mounting**
+Mounting means putting elements into the DOM. like constructor (),getDerivedStateFromProps(),  render()
+* **Updating **
+The next phase in the lifecycle is when a component is updated. getDerivedStateFromProps(), render()
+
+* **Unmounting **
+The next phase in the lifecycle is when a component is removed from the DOM, or unmounting as React likes to call it.
+
+React has only one built-in method that gets called when a component is unmounted:componentWillUnmount()
+
+[react_lifecycle](https://www.w3schools.com/react/react_lifecycle.asp)
+
+## 🔹 What are React Hooks?
 
 Hooks are functions that let you use React features (like state, lifecycle methods, etc.) inside functional components.
 
@@ -16,7 +68,7 @@ useReducer → For complex state logic (like Redux but inside component).
 
 [React Hooks Code Example ](https://github.com/Pandey24/Interview/wiki/ReactCode)
 
-🔹 What is useMemo?
+### 🔹 What is useMemo?
 
 useMemo is a React Hook that lets you memoize (cache) a computed value so that it doesn’t get recalculated on every render unless its dependencies change.
 
@@ -36,113 +88,25 @@ When to Use useMemo
 
 * Avoiding recalculating derived data unless dependencies change.
 
+### What is ES6?
+ES6 stands for ECMAScript 6.
 
-```
-// store/cartSlice.js
-import { createSlice } from "@reduxjs/toolkit";
+ECMAScript was created to standardize JavaScript, and ES6 is the 6th version of ECMAScript
 
-const cartSlice = createSlice({
-  name: "cart",
-  initialState: [],
-  reducers: {
-    addToCart: (state, action) => {
-      state.push(action.payload); // Redux Toolkit uses Immer (can mutate safely)
-    },
-    removeFromCart: (state, action) => {
-      return state.filter(item => item.id !== action.payload);
-    }
-  }
-});
+### What is JSX?
+JSX stands for JavaScript XML.
+JSX allows us to write HTML in React.
+JSX makes it easier to write and add HTML in React.
 
-export const { addToCart, removeFromCart } = cartSlice.actions;
-export default cartSlice.reducer;
+### Virtual DOM
 
+Virtual DOM = a lightweight copy of the Real DOM in memory.
 
-***
+It’s just a JavaScript object that represents the UI.
+When state/props change, React creates a new Virtual DOM tree.
 
+React compares it with the previous Virtual DOM using a process called diffing.
 
-// store/store.js
-import { configureStore } from "@reduxjs/toolkit";
-import cartReducer from "./cartSlice";
+It finds only the parts that changed (not the whole tree).
 
-const store = configureStore({
-  reducer: {
-    cart: cartReducer
-  }
-});
-
-export default store;
-
-***
-
-
-// index.js
-import React from "react";
-import ReactDOM from "react-dom";
-import { Provider } from "react-redux";
-import store from "./store/store";
-import App from "./App";
-
-ReactDOM.render(
-  <Provider store={store}>
-    <App />
-  </Provider>,
-  document.getElementById("root")
-);
-
-
-
-***
-
-// App.js
-import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { addToCart, removeFromCart } from "./store/cartSlice";
-
-function App() {
-  const cart = useSelector((state) => state.cart); // access store
-  const dispatch = useDispatch();
-
-  return (
-    <div>
-      <h2>🛒 Shopping Cart</h2>
-      <button onClick={() => dispatch(addToCart({ id: 1, name: "Book" }))}>
-        Add Book
-      </button>
-      <button onClick={() => dispatch(addToCart({ id: 2, name: "Pen" }))}>
-        Add Pen
-      </button>
-
-      <ul>
-        {cart.map((item) => (
-          <li key={item.id}>
-            {item.name}{" "}
-            <button onClick={() => dispatch(removeFromCart(item.id))}>❌</button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export default App;
-
-```
-### Redux Flow in React
-
-* Component → dispatch(action)
-
-* Reducer → updates state based on action
-
-* Store → holds the updated state
-
-Components subscribed via useSelector re-render automatically
-
-⚡ When to Use Redux?
-
-* Large apps with lots of shared state
-
-* When props drilling becomes messy
-
-* Multiple components need access to the same data
- 
+React updates only those specific elements in the real DOM (via reconciliation).
