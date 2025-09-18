@@ -93,6 +93,28 @@ ES6 stands for ECMAScript 6.
 
 ECMAScript was created to standardize JavaScript, and ES6 is the 6th version of ECMAScript
 
+* which version of JS is used in react : 
+React itself doesn’t use a special version of JavaScript. Instead:
+React apps are written using modern JavaScript (ES6 and beyond). Tools like Babel + Webpack/Vite make sure that code runs in all browsers, even those that don’t fully support ES6+.
+
+Common ES6+ Features Used in React
+
+* Classes → for class components (class MyComponent extends React.Component {})
+
+* Arrow Functions → for event handlers and concise syntax
+
+* Destructuring → const { name } = props;
+
+* Template Literals → `Hello ${name}`
+
+* Modules → import React from "react"; export default MyComponent;
+
+* Spread/Rest Operator → { ...props }
+
+* Async/Await & Promises → for API calls
+
+* Optional Chaining & Nullish Coalescing (ES2020+) → user?.name ?? "Guest"
+
 ### What is JSX?
 JSX stands for JavaScript XML.
 JSX allows us to write HTML in React.
@@ -184,3 +206,147 @@ const MemoUser = React.memo(function User({ name }) {
 });
 
 ```
+
+### why we use arrow function, which issue is fixed in arrow fun, compare both
+Arrow functions (()=>{}) were introduced in ES6, and they solve two main issues that existed with normal functions:
+this Binding Issue
+
+In regular functions, this depends on how the function is called (runtime binding). : 
+In normal functions, the this keyword is available, but it depends on how the function is called (it’s not fixed). That’s why in React class components, we run into problems.
+```
+const obj = {
+  name: "Alice",
+  sayName: function () {
+    console.log(this.name);
+  },
+};
+
+obj.sayName(); // "Alice"
+```
+So, in a React class method (handleClick()), when you pass it to an event handler (onClick={this.handleClick}), it loses its binding, so this becomes undefined.
+
+In arrow functions, this is lexically bound → it takes this from the surrounding scope (where it was defined). : 
+Arrow functions don’t have their own this.
+Instead, they inherit this from the surrounding scope.
+In a class, that surrounding scope is the class instance → so this correctly points to the component.
+
+=> In React class components, we use arrow functions (or binding in constructor) to make sure this always refers to the component instance, so we can access this.state, this.props, etc.
+
+Example : 
+
+```
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+
+// access using normal function
+  printName() {
+    setTimeout(function () {
+      console.log(this.name); // ❌ undefined, because `this` refers to window/global
+    }, 1000);
+  }
+}
+
+// access using arrow function 
+
+ printName() {
+    setTimeout(() => {
+      console.log(this.name); // ✅ "Alice", because arrow fn uses lexical `this`
+    }, 1000);
+  }
+}
+
+new User("Alice").printName();
+````
+2. Shorter Syntax
+Arrow functions reduce boilerplate.
+
+Especially useful in callbacks (map, filter, event handlers).
+
+```
+// Normal function
+const numbers = [1, 2, 3].map(function (n) {
+  return n * 2;
+});
+
+// Arrow function
+const numbers = [1, 2, 3].map(n => n * 2);
+
+```
+### Common Ways to Transfer Data Between Components
+1. Props (Parent → Child)
+
+Easiest and most common.
+
+Best for small apps and direct relationships.
+
+Problem: Prop drilling → passing props through many levels just to reach a deep child.
+
+✅ Use when: Few components, shallow tree.
+
+```
+// Parent
+function Parent() {
+  const message = "Hello from Parent!";
+  return <Child text={message} />;
+}
+
+// Child
+function Child({ text }) {
+  return <h2>{text}</h2>;
+}
+
+```
+
+2. Callback Functions (Child → Parent)
+
+Parent passes a function, child calls it to send data back.
+
+Good for small-scale communication.
+
+Still limited if many levels deep.
+
+✅ Use when: Localized communication.
+
+3. Lift State Up (Sibling → Sibling)
+
+Move shared state to their common parent.
+
+Both children read/write via parent.
+
+Works fine in small apps, but not scalable.
+
+✅ Use when: Few siblings.
+
+4. Context API (Global State – Built-in) ✅ (Most Common for Medium Apps)
+
+Provides a way to share data across all components without prop drilling.
+
+Best for theme, user authentication, language, global settings.
+
+Easy to use, built into React (no extra library).
+```
+const UserContext = React.createContext();
+
+function App() {
+  return (
+    <UserContext.Provider value="Suraj">
+      <Child />
+    </UserContext.Provider>
+  );
+}
+
+function Child() {
+  const user = React.useContext(UserContext);
+  return <h2>Hello {user}</h2>;
+}
+
+```
+✅ Best & Commonly Used
+
+Small apps → Props + Callbacks (simple, fast).
+
+Medium apps → Context API (most common, easy, built-in).
+
+Large apps → Redux or Zustand (scalable, enterprise-level).
