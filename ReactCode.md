@@ -56,30 +56,30 @@ export default InputFocus;
 ### useMemo
 
 ```
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 
 function ExpensiveCalculationComponent() {
   const [count, setCount] = useState(0);
   const [dark, setDark] = useState(false);
 
-  // ❌ this runs on EVERY render (even if count didn’t change)
-  const expensiveCalculation = () => {
+  // ✅ only recalculates when 'count' changes
+  const doubleCount = useMemo(() => {
     console.log("Calculating...");
     for (let i = 0; i < 1000000000; i++) {} // heavy loop
     return count * 2;
-  };
+  }, [count]);
 
-  const doubleCount = expensiveCalculation();
-
-  const themeStyles = {
-    backgroundColor: dark ? "black" : "white",
-    color: dark ? "white" : "black",
-    padding: "10px",
-  };
+  const themeStyles = useMemo(() => {
+    return {
+      backgroundColor: dark ? "black" : "white",
+      color: dark ? "white" : "black",
+      padding: "10px",
+    };
+  }, [dark]);
 
   return (
     <div>
-      <h2>Without useMemo</h2>
+      <h2>With useMemo</h2>
       <button onClick={() => setCount(count + 1)}>Increment</button>
       <button onClick={() => setDark(!dark)}>Toggle Theme</button>
       <div style={themeStyles}>{doubleCount}</div>
@@ -87,11 +87,17 @@ function ExpensiveCalculationComponent() {
   );
 }
 
-```
-
-###
 
 ```
+
+
+
+### Example: Redux with React
+
+install => npm install @reduxjs/toolkit react-redux
+
+```
+
 ```
 
 ###
