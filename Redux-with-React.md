@@ -54,3 +54,113 @@ The function used to send actions to the reducer.
 dispatch({ type: "ADD_TO_CART", payload: { id: 3, name: "Pencil" } });
 
 ```
+
+```
+// store/cartSlice.js
+import { createSlice } from "@reduxjs/toolkit";
+
+const cartSlice = createSlice({
+  name: "cart",
+  initialState: [],
+  reducers: {
+    addToCart: (state, action) => {
+      state.push(action.payload); // Redux Toolkit uses Immer (can mutate safely)
+    },
+    removeFromCart: (state, action) => {
+      return state.filter(item => item.id !== action.payload);
+    }
+  }
+});
+
+export const { addToCart, removeFromCart } = cartSlice.actions;
+export default cartSlice.reducer;
+
+
+***
+
+
+// store/store.js
+import { configureStore } from "@reduxjs/toolkit";
+import cartReducer from "./cartSlice";
+
+const store = configureStore({
+  reducer: {
+    cart: cartReducer
+  }
+});
+
+export default store;
+
+***
+
+
+// index.js
+import React from "react";
+import ReactDOM from "react-dom";
+import { Provider } from "react-redux";
+import store from "./store/store";
+import App from "./App";
+
+ReactDOM.render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.getElementById("root")
+);
+
+
+
+***
+
+// App.js
+import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { addToCart, removeFromCart } from "./store/cartSlice";
+
+function App() {
+  const cart = useSelector((state) => state.cart); // access store
+  const dispatch = useDispatch();
+
+  return (
+    <div>
+      <h2>🛒 Shopping Cart</h2>
+      <button onClick={() => dispatch(addToCart({ id: 1, name: "Book" }))}>
+        Add Book
+      </button>
+      <button onClick={() => dispatch(addToCart({ id: 2, name: "Pen" }))}>
+        Add Pen
+      </button>
+
+      <ul>
+        {cart.map((item) => (
+          <li key={item.id}>
+            {item.name}{" "}
+            <button onClick={() => dispatch(removeFromCart(item.id))}>❌</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default App;
+
+```
+### Redux Flow in React
+
+* Component → dispatch(action)
+
+* Reducer → updates state based on action
+
+* Store → holds the updated state
+
+Components subscribed via useSelector re-render automatically
+
+⚡ When to Use Redux?
+
+* Large apps with lots of shared state
+
+* When props drilling becomes messy
+
+* Multiple components need access to the same data
+ 
