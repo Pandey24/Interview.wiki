@@ -286,3 +286,72 @@ Layered System
 
 Uniform Interface (resources via URI, HTTP verbs: GET, POST, PUT, DELETE)
 
+###🔹 What is Resilience in APIs?
+
+Definition:
+Resilience is the ability of an API or system to handle failures gracefully — like timeouts, downstream service crashes, or high load — without breaking the entire system.
+
+Think of it as: “Even if part of the system fails, the API still responds reliably.”
+
+🔹 Common API Failures / Issues
+
+Timeouts → API takes too long to respond.
+
+Network failures → Request can’t reach the service.
+
+Service unavailable → Downstream service crashes.
+
+High load / throttling → Too many concurrent requests.
+
+🔹 Solutions / Patterns to Implement Resilience
+
+Here’s what you can mention in an interview:
+
+1. Retry Policy
+
+Automatically retry failed requests.
+
+Use exponential backoff to avoid overwhelming the service.
+
+Example: Retry up to 3 times with 2s → 4s → 8s delays.
+
+2. Circuit Breaker
+
+Stops sending requests to a failing service for a period.
+
+Prevents cascading failures.
+
+Example: If 5 consecutive requests fail, stop calling the service for 30 seconds.
+
+3. Timeouts
+
+Set a maximum wait time for API calls.
+
+Prevents long-running requests from blocking threads.
+
+Example: HTTP client timeout = 5 seconds.
+
+4. Fallback / Graceful Degradation
+
+Provide a default response if the downstream API fails.
+
+Example: Return cached data or a friendly error message.
+
+5. Bulkheads
+
+Isolate components or services so that failure in one doesn’t affect others.
+
+Example: Separate thread pools for critical vs non-critical API calls.
+
+🔹 Azure / Cloud Solutions
+
+Azure API Management (APIM) → Can enforce policies for retries, rate limits, and circuit breakers.
+
+Azure Functions / App Service → Use policies in HTTP client libraries.
+
+Service Bus / Event Grid → Asynchronous messaging helps resilience by decoupling services.
+
+🔹 Interview-Friendly Explanation
+
+"Resilience in APIs means building the system to handle failures gracefully. We can implement it using retry policies with exponential backoff, circuit breakers to stop calling failing services, timeouts to avoid blocking, fallbacks for default responses, and bulkheads to isolate services. In Azure, APIM policies, Service Bus, and Event Grid can help achieve resilience in cloud applications."
+
