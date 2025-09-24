@@ -19,112 +19,69 @@ Kestrel sends response → Back to the client.
 👉 In one line:
 Request → Kestrel → Middleware pipeline → Routing → Endpoint (Controller/Action) → Response pipeline → Kestrel → Client
 
- #### Execution Flow details
--------------------------Flow in details-------------------------
-Application Start (Program.cs / Main method):
-
-The entry point is the Main method.
-
-Here, the CreateHostBuilder or WebApplication.CreateBuilder is called, which sets up the Host.
-
-The Host manages the application’s lifetime, dependency injection, logging, and configuration.
-
-Host Building:
-
-The host is built in two main types: Generic Host (for all .NET Core apps) or Web Host (specific to web apps).
-
-It loads configurations from appsettings.json, environment variables, command-line arguments, etc.
-
-It also sets up the Dependency Injection (DI) container and Logging providers.
-
-Middleware Pipeline Configuration (Startup.cs / Program.cs):
-
-Once the host is ready, the request pipeline is configured.
-
-In older versions, this was done inside Startup.cs (ConfigureServices and Configure).
-
-In .NET 6+, we use the minimal hosting model where services and middleware are added directly in Program.cs.
-
-ConfigureServices registers services (like DbContext, Identity, custom services) into DI.
-
-Configure (or app.UseXYZ) defines the middleware pipeline. Middleware components handle requests in sequence.
-
-Application Request Handling:
-
-When a request comes in, the server (Kestrel or IIS in reverse proxy mode) passes it to the pipeline.
-
-Each middleware can either handle the request or pass it to the next. Examples:
-
-UseRouting → matches the request with endpoints.
-
-UseAuthentication & UseAuthorization → enforce security.
-
-UseEndpoints → executes the matched controller/action or Razor page.
-
-Endpoint Execution (MVC / Razor / API):
-
-If the request matches a route, the appropriate controller action or endpoint is invoked.
-
-Model binding, validation, and filters (like Authorization or Exception filters) come into play here.
-
-The action executes business logic and returns a response (JSON, HTML, etc.).
-
-Response Pipeline:
-
-The response is passed back through the middleware pipeline.
-
-Middleware like Exception Handling, CORS, or Response Compression can modify the response before it goes back to the client.
-
-Application Shutdown:
-
-When the application is stopped (manually or due to a crash/restart), the host triggers a graceful shutdown.
-
-It disposes services, closes connections, and cleans up resources.
-
-So, in short: Host creation → Configure services → Configure middleware pipeline → Handle request via routing and endpoints → Return response → Application shutdown.
-
-order of asp.net core files excution 👍  Program.cs → appsettings.json → Configure Services → Configure Middleware → launchSettings.json (only dev)
----------------------------
 ### What is Middleware? 
+In ASP.NET Core, middleware is software that sits in the request/response pipeline and processes HTTP requests before passing them to the next component.
 
-Middleware is software that sits in the request pipeline and handles HTTP requests/responses.
+Each middleware can handle, modify, or short-circuit requests.
+Common built-in middleware: Authentication, Authorization, Static Files, Exception Handling, Logging.
 
 In ASP.NET Core, middleware components are executed in the order they are registered in the Program.cs / Startup.cs.
+Real Example from my Project
 
+👉 In one of my projects, we built a Custom Middleware for Request Logging and Header Validation.
+👉 i have also created custom middileware for global exception handling (unhandledexception) 
+Use Case:
+
+We had multiple APIs accessed by clients.
+
+Each request needed to carry a custom API key in the header.
+
+We also wanted to log execution time and user info for monitoring.
 ```
-public class CustomLoggingMiddleware
+public class ApiKeyMiddleware
 {
     private readonly RequestDelegate _next;
+    private const string ApiKeyHeader = "X-API-KEY";
 
-    public CustomLoggingMiddleware(RequestDelegate next)
+    public ApiKeyMiddleware(RequestDelegate next)
     {
         _next = next;
     }
 
     public async Task InvokeAsync(HttpContext context)
     {
-        // Before passing request to next middleware
-        Console.WriteLine($"[Request] {context.Request.Method} {context.Request.Path}");
+        // Validate Header
+        if (!context.Request.Headers.TryGetValue(ApiKeyHeader, out var extractedKey) 
+            || extractedKey != "MySecretKey123")
+        {
+            context.Response.StatusCode = 401; // Unauthorized
+            await context.Response.WriteAsync("API Key is missing or invalid.");
+            return; // short-circuit
+        }
 
-        // Call next middleware in pipeline
-        await _next(context);
+        var startTime = DateTime.Now;
 
-        // After the next middleware has executed
-        Console.WriteLine($"[Response] {context.Response.StatusCode}");
+        await _next(context); // call next middleware
+
+        var duration = DateTime.Now - startTime;
+        Console.WriteLine($"Request took {duration.TotalMilliseconds} ms");
     }
 }
 
+
 // Create Extensions method (optional)
-public static class CustomLoggingMiddlewareExtensions
+public static class CustomApiKeyMiddleware
 {
-    public static IApplicationBuilder UseCustomLogging(this IApplicationBuilder builder)
+    public static IApplicationBuilder UseApiKeyMiddleware(this IApplicationBuilder builder)
     {
-        return builder.UseMiddleware<CustomLoggingMiddleware>();
+        return builder.UseMiddleware<ApiKeyMiddleware>();
     }
 }
 
 // Register our custom middleware
-app.UseCustomLogging();
+app.UseApiKeyMiddleware();
+//or directly we can call
+ builder.UseMiddleware<ApiKeyMiddleware>();
 
 ```
 ### middleware methods
@@ -286,7 +243,7 @@ Layered System
 
 Uniform Interface (resources via URI, HTTP verbs: GET, POST, PUT, DELETE)
 
-###🔹 What is Resilience in APIs?
+### 🔹 What is Resilience in APIs?
 
 Definition:
 Resilience is the ability of an API or system to handle failures gracefully — like timeouts, downstream service crashes, or high load — without breaking the entire system.
@@ -355,3 +312,89 @@ Service Bus / Event Grid → Asynchronous messaging helps resilience by decoupli
 
 "Resilience in APIs means building the system to handle failures gracefully. We can implement it using retry policies with exponential backoff, circuit breakers to stop calling failing services, timeouts to avoid blocking, fallbacks for default responses, and bulkheads to isolate services. In Azure, APIM policies, Service Bus, and Event Grid can help achieve resilience in cloud applications."
 
+* difference IHost   IHostBuilder   IHostedService 
+<html>
+<body>
+<!--StartFragment--><h2 data-start="2396" data-end="2443"><strong data-start="2399" data-end="2443">Quick Comparison Table (Interview Style)</strong></h2>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+Interface | Purpose | When Used
+-- | -- | --
+IHost | Fully built and running host | At runtime to start the app
+IHostBuilder | Configure and build the host | During app startup / configuration
+IHostedService | Background task running inside the host | For timed jobs, queues, background processing
+
+</div></div><!--EndFragment-->
+</body>
+</html>
+
+***
+
+ #### Execution Flow details
+-------------------------Flow in details-------------------------
+Application Start (Program.cs / Main method):
+
+The entry point is the Main method.
+
+Here, the CreateHostBuilder or WebApplication.CreateBuilder is called, which sets up the Host.
+
+The Host manages the application’s lifetime, dependency injection, logging, and configuration.
+
+Host Building:
+
+The host is built in two main types: Generic Host (for all .NET Core apps) or Web Host (specific to web apps).
+
+It loads configurations from appsettings.json, environment variables, command-line arguments, etc.
+
+It also sets up the Dependency Injection (DI) container and Logging providers.
+
+Middleware Pipeline Configuration (Startup.cs / Program.cs):
+
+Once the host is ready, the request pipeline is configured.
+
+In older versions, this was done inside Startup.cs (ConfigureServices and Configure).
+
+In .NET 6+, we use the minimal hosting model where services and middleware are added directly in Program.cs.
+
+ConfigureServices registers services (like DbContext, Identity, custom services) into DI.
+
+Configure (or app.UseXYZ) defines the middleware pipeline. Middleware components handle requests in sequence.
+
+Application Request Handling:
+
+When a request comes in, the server (Kestrel or IIS in reverse proxy mode) passes it to the pipeline.
+
+Each middleware can either handle the request or pass it to the next. Examples:
+
+UseRouting → matches the request with endpoints.
+
+UseAuthentication & UseAuthorization → enforce security.
+
+UseEndpoints → executes the matched controller/action or Razor page.
+
+Endpoint Execution (MVC / Razor / API):
+
+If the request matches a route, the appropriate controller action or endpoint is invoked.
+
+Model binding, validation, and filters (like Authorization or Exception filters) come into play here.
+
+The action executes business logic and returns a response (JSON, HTML, etc.).
+
+Response Pipeline:
+
+The response is passed back through the middleware pipeline.
+
+Middleware like Exception Handling, CORS, or Response Compression can modify the response before it goes back to the client.
+
+Application Shutdown:
+
+When the application is stopped (manually or due to a crash/restart), the host triggers a graceful shutdown.
+
+It disposes services, closes connections, and cleans up resources.
+
+So, in short: Host creation → Configure services → Configure middleware pipeline → Handle request via routing and endpoints → Return response → Application shutdown.
+
+order of asp.net core files excution 👍  Program.cs → appsettings.json → Configure Services → Configure Middleware → launchSettings.json (only dev)
+---------------------------
+
+***
+[dotnet_core_interview_revision.pdf](https://github.com/user-attachments/files/22518308/dotnet_core_interview_revision.pdf)
