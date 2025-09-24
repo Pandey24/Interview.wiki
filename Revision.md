@@ -5,3 +5,5 @@
 [InterviewQuestions.txt](https://github.com/user-attachments/files/22509904/InterviewQuestions.txt)
 
 [InterviewQues.txt](https://github.com/user-attachments/files/22509909/InterviewQues.txt)
+
+[microservices_interview_cheatsheet.pdf](https://github.com/user-attachments/files/22516332/microservices_interview_cheatsheet.pdf)
