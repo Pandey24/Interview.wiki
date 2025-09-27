@@ -1,20 +1,14 @@
 ## What is React?
 React is a front-end JavaScript library.
-
-**React was developed by the Facebook Software Engineer Jordan Walke.**
-
-**React is also known as React.js or ReactJS.**
-
-**React is a tool for building UI components.**
+React is a tool for building UI components.
 
 ### How does React Work?
 React creates a VIRTUAL DOM in memory.
-
 **Instead of manipulating the browser's DOM directly, React creates a virtual DOM in memory, where it does all the necessary manipulating, before making the changes in the browser DOM.**
-
 **React only changes what needs to be changed!**
-
 React finds out what changes have been made, and changes only what needs to be changed.
+
+
 
 [react_intro](https://www.w3schools.com/react/react_intro.asp)
 
@@ -121,6 +115,18 @@ JSX allows us to write HTML in React.
 JSX makes it easier to write and add HTML in React.
 
 ### Virtual DOM
+
+🔑 DOM vs Virtual DOM
+
+1. DOM (Document Object Model)
+
+The real structure of the HTML page in the browser.
+Expensive to update frequently (slow for large apps).
+Every change → browser re-paints & reflows the UI.
+
+```
+document.getElementById("btn").innerText = "Clicked!";
+```
 
 Virtual DOM = a lightweight copy of the Real DOM in memory.
 
@@ -350,3 +356,8 @@ Small apps → Props + Callbacks (simple, fast).
 Medium apps → Context API (most common, easy, built-in).
 
 Large apps → Redux or Zustand (scalable, enterprise-level).
+
+***
+
+<img width="648" height="387" alt="image" src="https://github.com/user-attachments/assets/bb38fcf5-8436-4f3f-a2aa-3fe02544881d" />
+
