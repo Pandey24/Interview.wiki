@@ -92,22 +92,111 @@ function ExpensiveCalculationComponent() {
 
 
 
-### Example: Redux with React
+### Higher-Order Component (HOC)
+ 
+```
+function withLoader(Component) {
+  return function WrappedComponent({ data }) {
+    if (!data) return <p>Loading...</p>;
+    return <Component data={data} />;
+  };
+}
 
-install => npm install @reduxjs/toolkit react-redux
+// Reuse the HOC
+const UserList = withLoader(({ data }) => (
+  <ul>{data.map(u => <li key={u.id}>{u.name}</li>)}</ul>
+));
+
+const ProductList = withLoader(({ data }) => (
+  <ul>{data.map(p => <li key={p.id}>{p.name}</li>)}</ul>
+));
 
 ```
 
-```
-
-###
+### Testing in React
 
 ```
+//Simple Component Counter.jsx
+
+import React from "react";
+
+export default function Counter() {
+  const [count, setCount] = React.useState(0);
+  return (
+    <div>
+      <p aria-label="count">Count: {count}</p>
+      <button onClick={() => setCount(c => c + 1)}>Increment</button>
+    </div>
+  );
+}
+
+-----------------------------
+//write code in  Counter.test.jsx
+
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import Counter from "./Counter";
+import "@testing-library/jest-dom";
+
+test("increments when button clicked", async () => {
+  render(<Counter />);                    // Arrange
+  const btn = screen.getByRole("button"); // Act
+  await userEvent.click(btn);
+  expect(screen.getByLabelText("count")).toHaveTextContent("Count: 1"); // Assert
+});
+
+
 ```
 
-###
+### 🔑 Authentication vs Authorization
 
 ```
+// 1. Login & Get Token
+
+import axios from "axios";
+
+async function login(username, password) {
+  const response = await axios.post("/api/login", { username, password });
+  localStorage.setItem("token", response.data.token); // Save JWT
+}
+
+//2. Attach Token to Requests
+
+axios.interceptors.request.use(config => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+
+//3. Protect Routes with React Router
+
+import { Navigate } from "react-router-dom";
+
+function PrivateRoute({ children }) {
+  const token = localStorage.getItem("token");
+  return token ? children : <Navigate to="/login" />;
+}
+
+
+<Routes>
+  <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+</Routes>
+
+
+//4. Handle Authorization (Role-Based)
+import jwt_decode from "jwt-decode";
+
+function AdminRoute({ children }) {
+  const token = localStorage.getItem("token");
+  if (!token) return <Navigate to="/login" />;
+  
+  const user = jwt_decode(token);
+  return user.role === "admin" ? children : <h3>Access Denied</h3>;
+}
+
 ```
 
 ###
