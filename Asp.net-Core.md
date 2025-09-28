@@ -227,7 +227,9 @@ var id = HttpContext.Session.GetInt32("UserId");
 
 ```
 
-** REST (Representational State Transfer)**
+***
+
+### REST (Representational State Transfer)**
 
 It’s an architectural style for designing distributed systems (like web APIs).
 
@@ -242,6 +244,96 @@ Cacheable
 Layered System
 
 Uniform Interface (resources via URI, HTTP verbs: GET, POST, PUT, DELETE)
+
+### 🔹 ASP.NET Core Return Types (Quick Revision)
+
+* Primitive / Simple → Returns plain value
+
+public string GetName() => "Suraj";
+
+
+* Complex Object → Auto JSON serialization
+
+public User GetUser() => new User { Id = 1, Name = "Suraj" };
+
+
+* IActionResult → Flexible, multiple results
+
+``` public IActionResult Get(int id) => id > 0 ? Ok("Valid") : BadRequest(); ```
+
+
+* ActionResult<T> → Strongly typed + status codes
+
+``` public ActionResult<User> GetUser(int id) => new User { Id = id, Name = "Suraj" }; ```
+
+
+* Task / Task<T> → Async return
+
+``` public async Task<User> GetUserAsync() => await _service.GetUser(); ```
+
+
+FileResult → Return file download
+
+public FileResult Download() => File("/file.txt", "text/plain");
+
+
+JsonResult → Return JSON explicitly
+
+public JsonResult GetJson() => Json(new { Id = 1, Name = "Suraj" });
+
+
+ContentResult → Return plain text/HTML
+
+public ContentResult Show() => Content("Hello World");
+
+### HTTP Status Codes (Quick Reference)
+
+✅ 2xx – Success
+
+200 OK → Request successful.
+
+201 Created → Resource created successfully.
+
+202 Accepted → Request accepted for processing (async).
+
+204 No Content → Success but no response body.
+
+⚠️ 3xx – Redirection
+
+301 Moved Permanently → Resource moved to new URL.
+
+302 Found → Temporary redirect.
+
+304 Not Modified → Cached resource still valid.
+
+❌ 4xx – Client Errors
+
+400 Bad Request → Invalid request data.
+
+401 Unauthorized → Authentication required / invalid token.
+
+403 Forbidden → Access denied (no permission).
+
+404 Not Found → Resource not found.
+
+405 Method Not Allowed → HTTP method not supported.
+
+409 Conflict → Request conflicts with current state (e.g., duplicate data).
+
+429 Too Many Requests → Rate limit exceeded.
+
+💥 5xx – Server Errors
+
+500 Internal Server Error → Generic server failure.
+
+502 Bad Gateway → Invalid response from upstream server.
+
+503 Service Unavailable → Server overloaded or down for maintenance.
+
+504 Gateway Timeout → Upstream server didn’t respond in time.
+
+***
+
 
 ### 🔹 What is Resilience in APIs?
 
@@ -329,72 +421,6 @@ IHostedService | Background task running inside the host | For timed jobs, queue
 
 ***
 
- #### Execution Flow details
--------------------------Flow in details-------------------------
-Application Start (Program.cs / Main method):
-
-The entry point is the Main method.
-
-Here, the CreateHostBuilder or WebApplication.CreateBuilder is called, which sets up the Host.
-
-The Host manages the application’s lifetime, dependency injection, logging, and configuration.
-
-Host Building:
-
-The host is built in two main types: Generic Host (for all .NET Core apps) or Web Host (specific to web apps).
-
-It loads configurations from appsettings.json, environment variables, command-line arguments, etc.
-
-It also sets up the Dependency Injection (DI) container and Logging providers.
-
-Middleware Pipeline Configuration (Startup.cs / Program.cs):
-
-Once the host is ready, the request pipeline is configured.
-
-In older versions, this was done inside Startup.cs (ConfigureServices and Configure).
-
-In .NET 6+, we use the minimal hosting model where services and middleware are added directly in Program.cs.
-
-ConfigureServices registers services (like DbContext, Identity, custom services) into DI.
-
-Configure (or app.UseXYZ) defines the middleware pipeline. Middleware components handle requests in sequence.
-
-Application Request Handling:
-
-When a request comes in, the server (Kestrel or IIS in reverse proxy mode) passes it to the pipeline.
-
-Each middleware can either handle the request or pass it to the next. Examples:
-
-UseRouting → matches the request with endpoints.
-
-UseAuthentication & UseAuthorization → enforce security.
-
-UseEndpoints → executes the matched controller/action or Razor page.
-
-Endpoint Execution (MVC / Razor / API):
-
-If the request matches a route, the appropriate controller action or endpoint is invoked.
-
-Model binding, validation, and filters (like Authorization or Exception filters) come into play here.
-
-The action executes business logic and returns a response (JSON, HTML, etc.).
-
-Response Pipeline:
-
-The response is passed back through the middleware pipeline.
-
-Middleware like Exception Handling, CORS, or Response Compression can modify the response before it goes back to the client.
-
-Application Shutdown:
-
-When the application is stopped (manually or due to a crash/restart), the host triggers a graceful shutdown.
-
-It disposes services, closes connections, and cleans up resources.
-
-So, in short: Host creation → Configure services → Configure middleware pipeline → Handle request via routing and endpoints → Return response → Application shutdown.
-
-order of asp.net core files excution 👍  Program.cs → appsettings.json → Configure Services → Configure Middleware → launchSettings.json (only dev)
----------------------------
 
 ***
 [dotnet_core_interview_revision.pdf](https://github.com/user-attachments/files/22518308/dotnet_core_interview_revision.pdf)
