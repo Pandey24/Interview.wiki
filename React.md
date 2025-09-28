@@ -34,10 +34,10 @@ A React component mainly goes through three phases:
 
 * **Mounting**
 Mounting means putting elements into the DOM. like constructor (),getDerivedStateFromProps(),  render()
-* **Updating **
+* **Updating**
 The next phase in the lifecycle is when a component is updated. getDerivedStateFromProps(), render()
 
-* **Unmounting **
+* **Unmounting**
 The next phase in the lifecycle is when a component is removed from the DOM, or unmounting as React likes to call it.
 
 React has only one built-in method that gets called when a component is unmounted:componentWillUnmount()
@@ -359,5 +359,96 @@ Large apps → Redux or Zustand (scalable, enterprise-level).
 
 ***
 
+### 🔑  Higher-Order Component (HOC)
+HOC = function that takes a component → returns enhanced component.
+
+* Code reuse (loading, auth check, logging).
+
+* Conditional rendering.
+
+* Injecting additional props.
+
+* HOCs follow the principle: Don’t modify original component, wrap it instead.
+
+* Convention: Name them like withSomething (e.g., withAuth, withLoader).
+
+👉 A Higher-Order Component (HOC) is a function that takes a component as input and returns a new component with additional functionality.
+
+
 <img width="648" height="387" alt="image" src="https://github.com/user-attachments/assets/bb38fcf5-8436-4f3f-a2aa-3fe02544881d" />
 
+
+
+### Testing in  React
+Testing library is already installing in react while createing new app. we can verify it in package manager  and app.test.js already added in project
+We use RTL and Jest library for testing
+* Unit / component tests: Jest + React Testing Library (RTL) (@testing-library/react)
+* DOM matchers & interactions: @testing-library/jest-dom, @testing-library/user-event
+* Jest (test runner) and React Testing Library (DOM testing). Steps: render component →
+ simulate user events → assert output
+* Write a simple unit/component test, Follow Arrange → Act → Assert (AAA).
+* Run tests locally & in CI
+Local: npm test or npm run test:watch
+CI: run npm test -- --coverage and fail on low coverage if desired.
+
+
+### Authentication in React
+
+Common Approaches
+
+* JWT (JSON Web Token) Authentication
+Most common in SPAs.
+Backend issues a JWT after login → store token (usually in httpOnly cookie or localStorage) → attach token in API requests.
+
+* OAuth 2.0 / OpenID Connect
+Used when integrating with identity providers (Google, Microsoft, Auth0, Azure AD, Okta).
+
+* Session-based Authentication
+Less common in pure SPAs, but works if server keeps sessions and sets secure cookies.
+
+### Difference between
+* Props: external, read-only, passed by parent.
+* State: internal, managed by the component, can
+ change over time
+
+
+### What is Formik?
+ A: A popular React library for building forms with validation and state management.
+
+### Common Libraries in React
+
+* axios / fetch → for API calls with auth headers.
+
+* react-router-dom → for protecting routes (PrivateRoute).
+
+* jwt-decode → to parse JWT token payload.
+
+* Firebase Auth (if using Firebase).
+
+* Auth0 SDK, MSAL (Azure AD) → for OAuth/OpenID login.
+
+* Redux Toolkit / React Context → to manage auth state globally.
+
+### JavaScript
+* 🔑 What is Hoisting in JavaScript?
+👉 Hoisting is JavaScript’s default behavior of moving variable and function declarations to the top of their scope (before code execution).
+Only declarations are hoisted, not initializations.
+Scope can be global or function/block.
+
+```
+console.log(x);  // undefined (not error!)
+var x = 5;
+console.log(x);  // 5
+
+sayHello();  // ✅ Works
+function sayHello() {
+  console.log("Hello!");
+}
+
+
+```
+
+
+* == vs === in JavaScript?
+ A: == compares values with type conversion, === compares values and types without conversion.
+ Best practice: use ===.
