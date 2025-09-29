@@ -182,6 +182,7 @@ Vertical → Increase capacity of existing instance (scale-up).
 . Cosmos DB: Partition Key & RU/s
 
 Partition Key → Splits data for scaling.
+db=> collection= > partitionKey=>doctment= >json
 
 RU/s → Request Units/sec = throughput capacity.
 
@@ -253,6 +254,8 @@ Backups / Snapshots → Charged per GB stored.
 Azure Active Directory (Entra ID) → Free, Premium P1, Premium P2 (per user/month).
 
 Microsoft SaaS offerings (Office 365, Dynamics 365, Power BI) → Per user/month.
+
+<img width="1259" height="655" alt="image" src="https://github.com/user-attachments/assets/9a040e81-576e-47b7-a321-dd9aa9f2d9f1" />
 
 📌 Quick Interview One-Liner
 
