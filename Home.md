@@ -2,7 +2,7 @@
 * ### [Basic-of-programming](https://github.com/Pandey24/Interview/wiki/Basic-of-programming)
 ***
 * ### [C# Basic](https://github.com/Pandey24/Interview/wiki/C%23-Basic)
-* * [C# Programing](https://github.com/Pandey24/Interview/wiki/C%23-programming)
+* * [C#](https://github.com/Pandey24/Interview/wiki/C%23-programming) [Code](https://github.com/Pandey24/code)
 * * ### [C# interview Questions](https://github.com/Pandey24/C-sharp/wiki/c%23-advanced-interview-questions-and-answers)
 * * ### [Generic](https://github.com/Pandey24/C-sharp/wiki/Interview-question)
 
@@ -10,7 +10,7 @@
 
 * ### [.Net Core](https://github.com/Pandey24/Interview/wiki/.Net-Core)
 * ### [Asp.Net Core](https://github.com/Pandey24/Interview/wiki/Asp.net-Core)
-* * ### [Auth](https://github.com/Pandey24/Authentication/wiki/JWT-Token)
+* * ### [Authentication](https://github.com/Pandey24/Authentication/wiki/Authentication)
 
 ***
 * ### [SOLID-Principle](https://github.com/Pandey24/DesignPattern/wiki/SOLID-Principle)
@@ -29,8 +29,8 @@
 
 ***
 * ### [React](https://github.com/Pandey24/Interview/wiki/React)
-* [Azure](https://github.com/Pandey24/Interview/wiki/ReactCode)
-* [Azure](https://github.com/Pandey24/Interview/wiki/Redux-with-React)
 ***
+
 * ### [MicroServices]( https://github.com/Pandey24/Interview/wiki/MicroServices)
+***
 
