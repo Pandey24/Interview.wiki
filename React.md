@@ -200,16 +200,51 @@ Uncontrolled: Form inputs manage their own state (accessed via ref).
 
 ```
 
-5. Pure Components
+* 5. Pure Components
+-----------------------
 
-Special class component (React.PureComponent) that automatically implements shallow comparison of props & state to prevent unnecessary re-renders.
+Great question 👍 — **PureComponent** is an important React interview topic, especially if you’ve worked with **class components**.
 
-In functional components, we use React.memo for the same purpose.
+---
 
-```
-const MemoUser = React.memo(function User({ name }) {
-  return <p>{name}</p>;
-});
+# ⚡ React.PureComponent
+
+### **Definition**
+
+* `React.PureComponent` is similar to `React.Component`, but it implements **`shouldComponentUpdate()`** with a **shallow prop and state comparison**.
+* This means it will **skip re-rendering** if props and state are the same (no shallow changes).
+
+---
+
+# ✅ When to Use
+
+* To **prevent unnecessary re-renders** in class components.
+* Useful when a component renders the same output if props/state haven’t changed.
+
+---
+
+
+---
+
+# ⚠️ Things to Remember
+
+1. **Shallow comparison only** → Works for primitive values, not deeply nested objects.
+
+   ```js
+   { name: "Suraj" } !== { name: "Suraj" } // different reference
+   ```
+
+   → PureComponent will still re-render in this case.
+
+2. In **functional components**, the equivalent is **`React.memo`**.
+
+---
+
+### 📌 **Interview-friendly Answer**:
+
+> `React.PureComponent` is like a `Component` but does a **shallow comparison of props and state** in `shouldComponentUpdate`. If nothing changed, it skips re-rendering. It helps improve performance by avoiding unnecessary renders. For function components, the equivalent is `React.memo`.
+
+---
 
 ```
 
