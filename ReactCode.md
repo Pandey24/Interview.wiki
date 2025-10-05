@@ -199,7 +199,45 @@ function AdminRoute({ children }) {
 
 ```
 
-###
+### PureComponent
+
+
+```jsx
+import React, { PureComponent } from "react";
+
+class Child extends PureComponent {
+  render() {
+    console.log("Child rendered");
+    return <h2>Hello {this.props.name}</h2>;
+  }
+}
+
+class App extends React.Component {
+  state = { name: "Suraj" };
+
+  render() {
+    return (
+      <div>
+        <Child name={this.state.name} />
+        <button onClick={() => this.setState({ name: "Suraj" })}>
+          Update Name
+        </button>
+      </div>
+    );
+  }
+}
+
+export default App;
+```
+
+---
+
+### 🔎 Explanation:
+
+* If you click **Update Name**, React will call `setState`.
+* Normally, this causes a re-render, but since `name` didn’t change, `PureComponent` **prevents re-rendering** of `Child`.
+* If we used **`Component`** instead of **`PureComponent`**, `Child` would re-render even if the value is the same.
+
 
 ```
 ```
