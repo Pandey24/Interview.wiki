@@ -238,6 +238,66 @@ export default App;
 * Normally, this causes a re-render, but since `name` didn’t change, `PureComponent` **prevents re-rendering** of `Child`.
 * If we used **`Component`** instead of **`PureComponent`**, `Child` would re-render even if the value is the same.
 
+### 🔹 Example of Lasy loading ..
+```
+import React, { Suspense } from "react";
+
+// Lazy load component
+const About = React.lazy(() => import("./About"));
+
+function App() {
+  return (
+    <div>
+      <h1>My App</h1>
+
+      {/* Suspense is required to handle lazy components */}
+      <Suspense fallback={<div>Loading...</div>}>
+        <About />
+      </Suspense>
+    </div>
+  );
+}
+
+export default App;
 
 ```
+
+✅ Here,
+
+The About component will not be included in the main bundle.
+It will only load when needed.
+
+
+### 🔹 Example in React using useReducer
+
+```
+import React, { useReducer } from "react";
+
+// Step 1: Create reducer function
+function reducer(state, action) {
+  switch (action.type) {
+    case "INCREMENT":
+      return { count: state.count + 1 };
+    case "DECREMENT":
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
+// Step 2: Use it in a component
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, { count: 0 });
+
+  return (
+    <div>
+      <p>Count: {state.count}</p>
+      <button onClick={() => dispatch({ type: "INCREMENT" })}>+</button>
+      <button onClick={() => dispatch({ type: "DECREMENT" })}>-</button>
+    </div>
+  );
+}
+
+export default Counter;
+
 ```
