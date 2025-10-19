@@ -226,6 +226,7 @@ var id = HttpContext.Session.GetInt32("UserId");
 
 
 ```
+### Difference between IServiceCollection & 
 
 ***
 
