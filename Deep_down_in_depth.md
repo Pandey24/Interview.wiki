@@ -52,7 +52,7 @@ public sealed class WebApplicationBuilder
 var app = builder.Build();
 ```
 ⚡ Quick Visualization
-``
+```
 [ WebApplication.CreateBuilder() ]
              │
              ▼
@@ -165,12 +165,11 @@ IHostBuilder | Explicitly created via Host.CreateDefaultBuilder() | Hidden insid
 IHost | Returned by .Build() | Returned by builder.Build() as WebApplication | ✅ Still used internally
 IHostedService | Used for background tasks | Still used the same way | ✅ Fully supported
 
-</body></html><!--EndFragment-->
 </body>
 </html>
 
 
-### IHostedService?
+### IHostedService
 
 This one is still used exactly the same way as before.
 
@@ -234,18 +233,6 @@ WebApplication wraps the built IHost
 Background services (IHostedService) still run inside that host exactly the same way
 
 So .NET hides the hosting boilerplate for simplicity.
-## ✅ Quick Recap
-
-<html>
-<body>
-Stage | Object | Interface
--- | -- | --
-Before Build() | WebApplicationBuilder | wraps IHostBuilder
-After Build() | WebApplication | wraps IHost, implements IApplicationBuilder
-
-</body></html><!--EndFragment-->
-</body>
-</html>
 
 Ref 👍 
 https://chatgpt.com/share/68f586e6-2354-8000-8b1a-e2953baf3b98
