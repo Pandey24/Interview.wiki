@@ -226,7 +226,95 @@ var id = HttpContext.Session.GetInt32("UserId");
 
 
 ```
-### Difference between IServiceCollection & 
+### Difference between IServiceCollection & IApplicationBuilder
+In .NET 6+
+🔹 WebApplicationBuilder — the main entry point
+When we start a .NET Core app (especially from .NET 6+), Program.cs usually looks like this:
+
+``` var builder = WebApplication.CreateBuilder(args); ```
+
+This builder object is of type WebApplicationBuilder, and it internally contains two major things:
+
+builder.Services → an IServiceCollection used for dependency injection
+
+builder.Configuration → used to read appsettings.json, environment variables, etc.
+
+builder.Environment → environment info (Development, Production, etc.)
+
+```
+public sealed class WebApplicationBuilder
+{
+    // ✅ The underlying host builder
+    public IHostBuilder Host { get; }
+
+    // ✅ The DI service container
+    public IServiceCollection Services { get; }
+
+    // ✅ Configuration (appsettings.json, env vars)
+    public ConfigurationManager Configuration { get; }
+
+    // ✅ Environment info
+    public IWebHostEnvironment Environment { get; }
+
+    // ✅ Method to build the final app
+    public WebApplication Build() { ... } // explain in below
+}
+
+
+```
+=> Note : WebApplication.CreateBuilder() is a static factory method defined inside the WebApplication class, and this method returns a WebApplicationBuilder object. so We don’t write new WebApplicationBuilder(args) directly
+because CreateBuilder() sets up a lot of defaults for us — logging, config, Kestrel web server, environment, etc.
+
+### 🔹 1.  IServiceCollection — used to register services
+When you call:
+
+``` var app = builder.Build(); ```
+
+It creates a WebApplication object.
+That WebApplication is a wrapper around an IHost (the internal hosting system) and it implements IApplicationBuilder (so you can configure middlewares).
+
+```
+public WebApplication Build()
+{
+    // 1. Build the host
+    IHost host = _hostBuilder.Build();
+
+    // 2. Create a WebApplication instance
+    var app = new WebApplication(host);
+
+    // 3. Initialize the middleware pipeline
+    app.Initialize();
+
+    // 4. Return the app (implements IApplicationBuilder)
+    return app;
+}
+```
+
+
+When you write:
+```
+builder.Services.AddControllers();
+builder.Services.AddDbContext<AppDbContext>();
+builder.Services.AddScoped<IUserService, UserService>();
+```
+You’re adding dependencies to the built-in Dependency Injection (DI) container.
+Here, IServiceCollection is the interface representing that container configuration.
+
+Later, at runtime, .NET resolves these dependencies automatically when your controllers or services ask for them.
+
+### 🔹 2. IApplicationBuilder — used to configure the HTTP pipeline
+
+```
+var app = builder.Build();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+```
+app is of type WebApplication, which implements IApplicationBuilder.
+You can configure middleware using this builder:
+So IApplicationBuilder is what you use after service registration, to build the request pipeline.
+ 
 
 ***
 
