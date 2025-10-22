@@ -317,6 +317,8 @@ So IApplicationBuilder is what you use after service registration, to build the 
  
 
 ***
+### Asp.net core API Imp interview ques
+---
 
 ### REST (Representational State Transfer)**
 
@@ -374,8 +376,8 @@ public JsonResult GetJson() => Json(new { Id = 1, Name = "Suraj" });
 ContentResult → Return plain text/HTML
 
 public ContentResult Show() => Content("Hello World");
-
-### HTTP Status Codes (Quick Reference)
+---
+## HTTP Status Codes (Quick Reference)
 
 ✅ 2xx – Success
 
@@ -422,6 +424,283 @@ public ContentResult Show() => Content("Hello World");
 504 Gateway Timeout → Upstream server didn’t respond in time.
 
 ***
+
+## Idempotency
+--Item Potency
+Of course 👍 — here’s a **simple, interview-friendly** way to explain **Idempotency** — short, clear, and with a real-life example (you can memorize and say naturally):
+
+**Idempotency** means —
+
+> If you send the same request multiple times, the result will be the same as if you sent it once.
+
+In other words, **repeating the request doesn’t cause extra or duplicate effects**.
+
+
+ 💡 **Example (Real-world Example):**
+
+Imagine you’re making an **online payment**.
+You click **"Pay"**, but your internet lags — you click again.
+Even though the request was sent **twice**, you should be **charged only once**.
+
+That’s **idempotency** — the server recognizes it’s the same request and prevents a duplicate action.
+
+
+💻 **API Example (Technical Example):**
+
+ **1️⃣ Non-idempotent (POST)**
+
+If you call this twice:
+
+```http
+POST /api/orders
+```
+
+👉 It may create **two different orders** — not idempotent.
+
+ **2️⃣ Idempotent (PUT or DELETE)**
+
+```http
+PUT /api/orders/123
+```
+
+If you send it once or 10 times —
+👉 It will **update the same order** (no duplication).
+That’s **idempotent**.
+
+
+ 🔑 **How to Achieve Idempotency in APIs**
+
+* Use **Idempotency Keys** (unique request IDs).
+  Example:
+
+  ```http
+  POST /api/payments
+  Idempotency-Key: abc123
+  ```
+
+  If the same key is reused, the server returns the **same response**, not a new transaction.
+
+ 🎯 **Short Interview Answer (you can say like this):**
+
+> "Idempotency means performing the same operation multiple times gives the same result.
+> For example, if I send a payment request twice with the same idempotency key, it should charge only once.
+> In APIs, PUT and DELETE are naturally idempotent, while POST is usually not unless we add logic to make it so."
+
+---
+
+Perfect 👍 — here’s a **short, clear, interview-ready explanation of Rate Limiting** — written so you can **directly copy it into your Git Wiki** for quick revision.
+
+---
+
+## 🧩 **Rate Limiting (ASP.NET)**
+
+ 🔹 **Definition:**
+
+**Rate limiting** controls how many requests a user/client can make to an API in a given time period.
+It helps prevent **API abuse**, **server overload**, and ensures **fair usage**.
+
+
+ ⚙️ **Example:**
+
+> Allow max **100 requests per minute per IP**
+> → If user exceeds that limit, API returns **HTTP 429 – Too Many Requests**.
+
+
+💻 **.NET 6 (Before Built-in Support):**
+
+* No built-in middleware.
+* Use **NuGet package**: `AspNetCoreRateLimit`.
+* Configure limits in **appsettings.json** and enable middleware:
+
+  ```csharp
+  app.UseIpRateLimiting();
+  ```
+* Example rule:
+
+  ```json
+  "GeneralRules": [
+    { "Endpoint": "*", "Period": "1m", "Limit": 100 }
+  ]
+  ```
+
+
+ 💻 **.NET 7+ (Built-in Middleware):**
+
+* Has native **Rate Limiter Middleware** in `Microsoft.AspNetCore.RateLimiting`.
+* Add in `Program.cs`:
+
+  ```csharp
+  builder.Services.AddRateLimiter(options =>
+  {
+      options.AddFixedWindowLimiter("Fixed", o =>
+      {
+          o.PermitLimit = 100;
+          o.Window = TimeSpan.FromMinutes(1);
+      });
+  });
+  app.UseRateLimiter();
+  ```
+* Apply to endpoint:
+
+  ```csharp
+  app.MapGet("/data", () => "OK")
+     .RequireRateLimiting("Fixed");
+  ```
+
+
+💬 **Short Interview Answer:**
+
+> “Rate limiting means restricting how many API calls a client can make in a specific time window — like 100 requests per minute.
+> It prevents abuse and keeps the server stable.
+> In .NET 6, we use packages like *AspNetCoreRateLimit*.
+> From .NET 7 onward, it’s built-in using *AddRateLimiter()* and *RequireRateLimiting()*.”
+
+---
+### Poly 
+<h3>✅ <strong>1. Install NuGet packages</strong></h3>
+<p>You must install <strong>two</strong> NuGet packages:</p>
+<pre><code class="language-bash">dotnet add package Polly
+dotnet add package Microsoft.Extensions.Http.Polly
+</code></pre>
+<ul>
+<li>
+<p><code inline="">Polly</code> → core resilience library (for retry, circuit breaker, timeout, etc.)</p>
+</li>
+<li>
+<p><code inline="">Microsoft.Extensions.Http.Polly</code> → integrates Polly policies directly with <code inline="">HttpClientFactory</code>.</p>
+</li>
+</ul>
+<hr>
+<h3>✅ <strong>2. Register HttpClient with Polly in <code inline="">Program.cs</code></strong></h3>
+<p>Here’s a simple and clean example 👇</p>
+<pre><code class="language-csharp">using Polly;
+using Polly.Extensions.Http;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Register HttpClient with Polly policies
+builder.Services.AddHttpClient("MyApiClient", client =&gt;
+{
+    client.BaseAddress = new Uri("https://api.example.com/");
+    client.Timeout = TimeSpan.FromSeconds(30);
+})
+.AddPolicyHandler(GetRetryPolicy())   // retry policy
+.AddPolicyHandler(GetTimeoutPolicy()); // timeout policy
+
+var app = builder.Build();
+app.Run();
+
+// -------------------- POLLY POLICIES --------------------
+
+static IAsyncPolicy&lt;HttpResponseMessage&gt; GetRetryPolicy()
+{
+    // Retry 3 times for transient failures (e.g., 5xx or request timeout)
+    return HttpPolicyExtensions
+        .HandleTransientHttpError()
+        .WaitAndRetryAsync(3, retryAttempt =&gt;
+            TimeSpan.FromSeconds(Math.Pow(2, retryAttempt))); // exponential backoff
+}
+
+static IAsyncPolicy&lt;HttpResponseMessage&gt; GetTimeoutPolicy()
+{
+    // Timeout policy (e.g., 10 seconds)
+    return Policy.TimeoutAsync&lt;HttpResponseMessage&gt;(10);
+}
+</code></pre>
+<hr>
+<h3>✅ <strong>3. Use the HttpClient</strong></h3>
+<p>You can inject and use it in your services like this:</p>
+<pre><code class="language-csharp">public class ApiService
+{
+    private readonly HttpClient _httpClient;
+
+    public ApiService(IHttpClientFactory httpClientFactory)
+    {
+        _httpClient = httpClientFactory.CreateClient("MyApiClient");
+    }
+
+    public async Task&lt;string&gt; GetDataAsync()
+    {
+        var response = await _httpClient.GetAsync("data");
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync();
+    }
+}
+</code></pre>
+<hr>
+<h3>✅ <strong>Summary</strong></h3>
+
+Step | Description
+-- | --
+1 | Install Polly + Microsoft.Extensions.Http.Polly
+2 | Register AddHttpClient with .AddPolicyHandler()
+3 | Define retry/timeout/circuit breaker policies
+4 | Inject IHttpClientFactory and use the named client
+
+
+<hr>
+
+</body>
+</html>
+
+
+---
+
+## **What is Polly?**
+
+**Polly** is a **.NET resilience and transient-fault-handling library**.
+It helps you make your application more reliable by handling temporary errors like:
+
+* Network failures
+* Timeouts
+* Service unavailability
+
+It provides policies like:
+
+* **Retry** – try again when a request fails
+* **Circuit Breaker** – stop sending requests when many fail
+* **Timeout** – cancel requests that take too long
+* **Fallback** – use a backup logic when something fails
+* **Bulkhead** – limit concurrent requests
+
+---
+
+ **Example (Retry + Circuit Breaker)**
+
+```csharp
+using Polly;
+using Polly.Extensions.Http;
+
+static IAsyncPolicy<HttpResponseMessage> GetPolicy()
+{
+    var retryPolicy = HttpPolicyExtensions
+        .HandleTransientHttpError()
+        .WaitAndRetryAsync(3, retry => TimeSpan.FromSeconds(Math.Pow(2, retry)));
+
+    var circuitBreakerPolicy = HttpPolicyExtensions
+        .HandleTransientHttpError()
+        .CircuitBreakerAsync(2, TimeSpan.FromSeconds(30));
+
+    // Combine both
+    return Policy.WrapAsync(retryPolicy, circuitBreakerPolicy);
+}
+```
+ **Register in `Program.cs`**
+
+```csharp
+builder.Services.AddHttpClient("MyApiClient", client =>
+{
+    client.BaseAddress = new Uri("https://api.example.com/");
+})
+.AddPolicyHandler(GetPolicy());
+```
+
+**In Simple Words**
+
+> Polly automatically **retries failed calls**, and if too many calls fail, it **opens the circuit** (stops calling temporarily).
+> It helps keep your app **stable**, **fault-tolerant**, and **resilient**.
+
+---
 
 
 ### 🔹 What is Resilience in APIs?
@@ -481,19 +760,41 @@ Isolate components or services so that failure in one doesn’t affect others.
 
 Example: Separate thread pools for critical vs non-critical API calls.
 
-🔹 Azure / Cloud Solutions
-
-Azure API Management (APIM) → Can enforce policies for retries, rate limits, and circuit breakers.
-
-Azure Functions / App Service → Use policies in HTTP client libraries.
-
-Service Bus / Event Grid → Asynchronous messaging helps resilience by decoupling services.
-
 🔹 Interview-Friendly Explanation
-
 "Resilience in APIs means building the system to handle failures gracefully. We can implement it using retry policies with exponential backoff, circuit breakers to stop calling failing services, timeouts to avoid blocking, fallbacks for default responses, and bulkheads to isolate services. In Azure, APIM policies, Service Bus, and Event Grid can help achieve resilience in cloud applications."
 
-* difference IHost   IHostBuilder   IHostedService 
+🔹 Azure / Cloud Solutions
+Azure API Management (APIM) → Can enforce policies for retries, rate limits, and circuit breakers.
+Azure Functions / App Service → Use policies in HTTP client libraries.
+Service Bus / Event Grid → Asynchronous messaging helps resilience by decoupling services.
+
+---
+### Difference between
+
+### ApiController
+[ApiController] is used for Web API controllers. It enables automatic model validation, error responses, and input binding, making APIs simpler and cleaner.
+Whereas Controller is used for MVC controllers that return Views or HTML pages.
+<html>
+<body>
+
+Inheritance / Attribute | What it Gives You
+-- | --
+ControllerBase only | API-friendly methods (Ok(), NotFound(), BadRequest()), but no automatic validation or binding.
+[ApiController] + ControllerBase | Full modern Web API behavior (auto-validation, binding, and routing).
+Controller | Used for MVC views (renders HTML, not JSON).
+
+
+</body>
+</html>
+
+```
+[ApiController]
+[Route("api/[controller]")]
+public class MyApiController : ControllerBase
+
+```
+
+* IHost   IHostBuilder   IHostedService 
 <html>
 <body>
 <!--StartFragment--><h2 data-start="2396" data-end="2443"><strong data-start="2399" data-end="2443">Quick Comparison Table (Interview Style)</strong></h2>
