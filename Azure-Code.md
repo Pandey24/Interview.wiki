@@ -80,3 +80,9 @@ public class OrderService : IOrderService
 }
 
 ```
+***
+## Cloud Comparison 
+
+ AWS | Azure | GCP | Oracle 
+
+<img width="100%"  alt="CloudComparison" src="https://github.com/user-attachments/assets/0f0d8b29-9c5e-4365-b0ab-02b311b34e97" />
