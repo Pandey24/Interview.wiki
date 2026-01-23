@@ -1,3 +1,25 @@
+### 2026
+* .net vs .net code
+* async await
+* rest api vs soap
+* Idempotency
+* Improve performance frontend level 
+* Error handling 
+* Versioning
+* response code
+
+#### Azure
+* how authorized key voult function
+* how to set logs of multiple applications
+* trafic management
+* types of functions
+* data factory 
+#### sql
+* procesure vs SP
+* joines
+* indexes
+* transaction type
+------------
 ### LTI mintree
 * Set order of { 1, 0, 1, 0, 0, 1 } without using pre-built function, using a while loop
 https://github.com/Pandey24/Interview/wiki/C%23-programming#c-programming-interview-questions
