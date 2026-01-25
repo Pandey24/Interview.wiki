@@ -13,11 +13,16 @@
 * how to set logs of multiple applications
 * trafic management
 * types of functions
-* data factory 
+* data factory azure job
+* azure storage cosmus db
+* cosmus db vs sql
+* App insides review logs
+
 #### sql
 * procesure vs SP
 * joines
 * indexes
+* normalization
 * transaction type
 ------------
 ### LTI mintree
